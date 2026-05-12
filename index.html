@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/fontawesome/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/main.css">
+    <title>Calculadora de Dosis Pediátrica</title>
+</head>
+<body>
+  <main>
+    <h1>Calculadora de Dosis Pediátrica</h1>
+
+  <label for="peso">Peso del paciente (kg):</label>
+  <input type="number" id="peso" step="0.1"><br><br>
+
+  <label for="medicamento">Seleccione el medicamento:</label>
+  <select id="medicamento">
+    <option value="ibuprofeno 4%">Ibuprofeno 4%</option>
+    <option value="ibuprofeno 2%">Ibuprofeno 2%</option>
+    <option value="paracetamol">Paracetamol</option>
+    <option value="azitromicina">Azitromicina</option>
+    <option value="amoxicilina">Amoxicilina</option>
+    <option value="amoxicilina+clavulanico">Amoxicilina + Ácido Clavulánico</option>
+    <option value="claritromicina">Claritromicina</option>
+    <option value="novalgina">Novalgina</option>
+  </select><br><br>
+
+  <button onclick="calcularDosis()">Calcular dosis</button>
+
+  <h2>Resultado:</h2>
+  <p id="resultado"></p>
+
+  <script>
+   
+    function calcularDosis() {
+      let peso = parseFloat(document.getElementById("peso").value);
+      let medicamento = document.getElementById("medicamento").value;
+      let dosis;
+
+      switch (medicamento) {
+        case "ibuprofeno 4%":
+          dosis = peso / 4;
+          document.getElementById("resultado").innerText = "Dosis de Ibuprofeno: " + dosis + " mg cada 8 horas.";
+          break;
+
+        case "ibuprofeno 2%":
+        dosis = peso / 2;
+        document.getElementById("resultado").innerText = "Dosis de Ibuprofeno: " + dosis + " mg cada 8 horas.";
+        break;
+
+        case "paracetamol":
+          dosis = peso * 2;
+          document.getElementById("resultado").innerText = "Dosis de Paracetamol: " + dosis + " mg cada 8 horas.";
+          break;
+
+        case "azitromicina":
+          dosis = peso /3,5;
+          document.getElementById("resultado").innerText = "Dosis de Azitromicina: " + dosis + " mg";
+          break;
+
+        case "amoxicilina":
+          dosis = peso /2;
+          document.getElementById("resultado").innerText = "Dosis de Amoxicilina: " + dosis + " mg";
+          break;
+
+        case "amoxicilina+clavulanico":
+          dosis = peso * 5;
+          document.getElementById("resultado").innerText = "Dosis de Amoxicilina + Ácido Clavulánico: " + dosis + " mg";
+          break;
+
+        case "claritromicina":
+          dosis = peso * 2;
+          document.getElementById("resultado").innerText = "Dosis de Claritromicina: " + dosis + " mg";
+          break;
+
+        case "novalgina":
+          dosis = peso * 8
+          document.getElementById("resultado").innerText = "Dosis de Novalgina: " + dosis + " mg";
+          break;
+
+        default:
+          document.getElementById("resultado").innerText = "Medicamento no reconocido.";
+      }
+    }
+  </script>
+  </main>
+   <footer>
+        <div class="redes">
+            <a href="https://api.whatsaap.com/send?phone=541162423341" target="_blank"
+                title="Envianos un mensaje por Whatsaap">
+                <i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://Linkedin.com" target="_blank" title="Seguinos en Linkedin">
+                <i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://facebook.com" target="_blank" title="Seguinos en Facebook">
+                <i class="fa-brands fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" title="Seguinos en Instagram">
+                <i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div>
+            <p><span class="fo">Todos los derechos reservados - Andrea Mitre MP: 37230/1 </span></p>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    </footer>
+</body>
+</html>
+  
